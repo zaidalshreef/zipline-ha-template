@@ -8,9 +8,9 @@ CREATE DATABASE zipline;
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'zipline') THEN
-        CREATE ROLE zipline LOGIN PASSWORD 'zipline_secure_2025';
+        CREATE ROLE zipline LOGIN PASSWORD 'CHANGE_ME_ZIPLINE';
     ELSE
-        ALTER ROLE zipline WITH PASSWORD 'zipline_secure_2025';
+        ALTER ROLE zipline WITH PASSWORD 'CHANGE_ME_ZIPLINE';
     END IF;
 END
 $$;
@@ -40,7 +40,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'monitor') THEN
-        CREATE ROLE monitor LOGIN PASSWORD 'monitor_pass_2025';
+        CREATE ROLE monitor LOGIN PASSWORD 'CHANGE_ME_MONITOR';
     END IF;
 END
 $$;

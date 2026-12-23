@@ -54,11 +54,11 @@ RUN chmod +x /usr/local/bin/entrypoint-patroni.sh \
 
 # Default environment variables
 ENV POSTGRES_USER=postgres \
-    POSTGRES_PASSWORD=postgres_super_2025 \
+    POSTGRES_PASSWORD=CHANGE_ME_POSTGRES \
     POSTGRES_DB=postgres \
     POSTGRES_INITDB_ARGS="--encoding=UTF8 --locale=C" \
     POSTGRES_REPLICATION_USER=replicator \
-    POSTGRES_REPLICATION_PASSWORD=replicator_pass_2025 \
+    POSTGRES_REPLICATION_PASSWORD=CHANGE_ME_REPLICATION \
     PATRONI_SCOPE=zipline-ha-cluster \
     PATRONI_NAME="" \
     PATRONI_RESTAPI_LISTEN=0.0.0.0:8008 \

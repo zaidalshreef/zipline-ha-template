@@ -53,14 +53,14 @@ services:
       
       # PostgreSQL configuration
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres_super_2025
+      POSTGRES_PASSWORD: CHANGE_ME_POSTGRES
       POSTGRES_DB: postgres
       POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
       POSTGRES_REPLICATION_USER: replicator
-      POSTGRES_REPLICATION_PASSWORD: replicator_pass_2025
+      POSTGRES_REPLICATION_PASSWORD: CHANGE_ME_REPLICATION
       
       # Zipline user password
-      ZIPLINE_PASSWORD: zipline_secure_2025
+      ZIPLINE_PASSWORD: CHANGE_ME_ZIPLINE
     volumes:
       - patroni1_data:/var/lib/postgresql/data
       - patroni1_logs:/var/log/patroni
@@ -99,8 +99,8 @@ services:
     network_mode: host
     environment:
       # Connect via HAProxy for automatic failover
-      DATABASE_URL: postgres://zipline:zipline_secure_2025@localhost:5000/zipline?schema=public
-      CORE_SECRET: MySecureZiplineSecretFor2NodeFreshCluster2025IsVeryLong
+      DATABASE_URL: postgres://zipline:CHANGE_ME_ZIPLINE@localhost:5000/zipline?schema=public
+      CORE_SECRET: CHANGE_ME_TO_A_LONG_RANDOM_SECRET
       CORE_RETURN_HTTPS: "false"
       CORE_COMPRESSION_ENABLED: "true"
       CORE_COMPRESSION_THRESHOLD: 200mb

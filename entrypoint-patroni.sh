@@ -30,7 +30,7 @@ if [ -z "$PATRONI_POSTGRESQL_CONNECT_ADDRESS" ]; then
 fi
 
 # Set up Zipline password if not provided
-export ZIPLINE_PASSWORD="${ZIPLINE_PASSWORD:-zipline_secure_2025}"
+export ZIPLINE_PASSWORD="${ZIPLINE_PASSWORD:-CHANGE_ME_ZIPLINE}"
 
 # Create Patroni configuration from template
 echo "Generating Patroni configuration..."

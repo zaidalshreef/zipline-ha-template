@@ -114,7 +114,7 @@ for i in {1..5}; do
         docker exec zipline-patroni-node1-fresh psql -U postgres -c "CREATE DATABASE zipline;" 2>/dev/null || echo "Database may already exist"
         
         # Create user and grant permissions
-        docker exec zipline-patroni-node1-fresh psql -U postgres -c "CREATE USER zipline WITH PASSWORD 'zipline_secure_2025';" 2>/dev/null || true
+        docker exec zipline-patroni-node1-fresh psql -U postgres -c "CREATE USER zipline WITH PASSWORD 'CHANGE_ME_ZIPLINE';" 2>/dev/null || true
         docker exec zipline-patroni-node1-fresh psql -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE zipline TO zipline;"
         docker exec zipline-patroni-node1-fresh psql -U postgres -c "ALTER USER zipline CREATEDB;"
         docker exec zipline-patroni-node1-fresh psql -U postgres -c "ALTER USER zipline SUPERUSER;"

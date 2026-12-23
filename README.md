@@ -1,5 +1,7 @@
 # Zipline HA Cluster - Complete Setup Guide
 
+> Before deploying, replace every `CHANGE_ME` value with your own password or secret.
+
 **Production-ready** 2-node High Availability cluster for Zipline image upload service with automatic failover, load balancing, and comprehensive troubleshooting.
 
 ## 🎯 What You'll Get
@@ -119,7 +121,7 @@ curl http://10.10.10.150:8008/cluster | jq '.members[] | "\(.name): \(.role) - \
 # Expected: patroni-node1: leader/replica - running/streaming
 
 # Test database connection via HAProxy
-PGPASSWORD=zipline_secure_2025 psql -h 10.10.10.150 -p 5000 -U zipline -d zipline -c "SELECT 'Connection OK' as status;"
+PGPASSWORD=CHANGE_ME_ZIPLINE psql -h 10.10.10.150 -p 5000 -U zipline -d zipline -c "SELECT 'Connection OK' as status;"
 ```
 
 ## ⚙️ Configuration Details
@@ -138,11 +140,11 @@ PGPASSWORD=zipline_secure_2025 psql -h 10.10.10.150 -p 5000 -U zipline -d ziplin
 ```env
 DATABASE_NAME=zipline
 DATABASE_USER=zipline
-DATABASE_PASSWORD=zipline_secure_2025
+DATABASE_PASSWORD=CHANGE_ME_ZIPLINE
 POSTGRES_SUPERUSER=postgres
-POSTGRES_PASSWORD=postgres_super_2025
+POSTGRES_PASSWORD=CHANGE_ME_POSTGRES
 REPLICATION_USER=replicator
-REPLICATION_PASSWORD=replicator_pass_2025
+REPLICATION_PASSWORD=CHANGE_ME_REPLICATION
 ```
 
 ### 🌐 Host Networking Advantages
@@ -336,7 +338,7 @@ docker exec zipline-patroni-node1-fresh psql -U postgres -c "\du"
 # Recreate if needed
 docker exec zipline-patroni-node1-fresh psql -U postgres << 'EOF'
 CREATE DATABASE zipline;
-CREATE USER zipline WITH PASSWORD 'zipline_secure_2025';
+CREATE USER zipline WITH PASSWORD 'CHANGE_ME_ZIPLINE';
 GRANT ALL PRIVILEGES ON DATABASE zipline TO zipline;
 ALTER USER zipline SUPERUSER;
 ALTER USER zipline CREATEDB;
